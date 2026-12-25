@@ -1,0 +1,18 @@
+.snys-l{position:absolute;pointer-events:none;display:block;z-index:3}
+.snys-rel{position:relative}
+.snys-gar{left:0;right:0;top:100%;height:22px;overflow:hidden;z-index:1}
+.snys-gar svg{position:absolute;left:0;top:0;width:100%;height:22px}
+/* Blink and swing whole layers: the compositor moves them without repainting the page. */
+.snys-b{will-change:opacity;animation:snys-blink 3.2s ease-in-out infinite}
+.snys-b:nth-of-type(3){animation-delay:-1.1s}
+.snys-b:nth-of-type(4){animation-delay:-2.2s}
+@keyframes snys-blink{50%{opacity:.45}}
+.snys-ball{top:0;right:22px;width:26px;height:58px;transform-origin:50% 0;will-change:transform;animation:snys-swing 4.5s ease-in-out infinite}
+.snys-ball.snys-left{right:auto;left:22px;animation-delay:-2s}
+@keyframes snys-swing{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+#snys-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990;opacity:0;transition:opacity 1.5s ease}
+@media (max-width:768px){.snys-ball{right:12px}.snys-ball.snys-left{left:12px}}
+@media (prefers-reduced-motion:reduce){.snys-b,.snys-ball{animation:none}}
+.snys-still .snys-b,.snys-still .snys-ball{animation:none}
+.snys-ball svg{display:block;width:100%;height:100%}
+@media print{.snys-l,#snys-snow,.snys-snow{display:none!important}}
